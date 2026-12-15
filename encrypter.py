@@ -39,7 +39,8 @@ def encrypt(x,y, char, pixels):
     pixels[randX, randY] = (newR, newG, newB)
 
 
-img = Image.open(r"cat.png")
+imgX = Image.open(r"cat.png")
+img = imgX.convert("RGB")
 
 x, y = img.size
 totalPixels = x * y
