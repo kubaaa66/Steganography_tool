@@ -1,0 +1,25 @@
+
+# Środowisko wirtualne Pythona
+.venv/
+venv/
+env/
+
+# Pliki konfiguracyjne PyCharma
+.idea/
+
+# Pliki tymczasowe i skompilowane Pythona
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Zmienne środowiskowe (hasła, klucze API)
+.env
+
+# Pliki systemowe (Windows / macOS)
+Thumbs.db
+.DS_Store
+
+# Opcjonalnie: testowe obrazki wygenerowane podczas pracy nad projektem
+encrypted picture.png
+dzordzo.png
+test.py
