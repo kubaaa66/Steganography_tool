@@ -1,8 +1,7 @@
 from PIL import Image
 import random
 
-# for now this func appears to be useless,
-# we don't need the binary representation in str format
+#used for debugging
 def toBinary(char):
     if isinstance(char, str):
         char = ord(char)
@@ -17,18 +16,18 @@ def sliceByte(byte):
 def encrypt(x,y, char, pixels):
     randX = random.randint(1, x)
     randY = random.randint(1, y)
-    #    print("generated pixel coordinates: ", randX, randY)
     r, g, b = pixels[randX, randY]
     if isinstance(char, str):
-        maskR, maskB, maskG = sliceByte(ord(char))
+        maskR, maskG, maskB = sliceByte(ord(char))
     else:
-        maskR, maskB, maskG = sliceByte(char)
+        maskR, maskG, maskB = sliceByte(char)
     newR = (r & 0b11111000) | maskR
     newG = (g & 0b11111000) | maskG
     newB = (b & 0b11111100) | maskB
 
     # code below used for debugging
     # print()
+    #print("generated pixel coordinates: ", randX, randY)
     # print(f"{char} = {toBinary(char)}")
     # print(str(f"R pxl value: {r:0b}"))
     # print(str(f"new R pxl value: {newR:0b}"))
@@ -37,20 +36,19 @@ def encrypt(x,y, char, pixels):
     # print(str(f"B pxl value: {b:0b}"))
     # print(str(f"new B pxl value: {newB:0b}"))
 
-
     pixels[randX, randY] = (newR, newG, newB)
 
 
-img = Image.open(r"")
+img = Image.open(r"cat.png")
 
 x, y = img.size
 totalPixels = x * y
 pixels = img.load()
 
-message = "Hello"
+message = input("Input yoour message: ")
 if not message.isascii():
     raise ValueError("The message must contain only ASCII signs")
-key = "123"
+key = input("Enter decryption key: ")
 
 random.seed(key)
 msgLength = len(message)
@@ -60,23 +58,12 @@ if msgLength > 256:
 
 headline = msgLength
 
-# at first we encrypt the headline which is int type
+# at first, we encrypt the headline which is int type
 encrypt(x,y, headline, pixels)
 
 # encrypting the message
 
 for i in range(0, msgLength):
-#     randX = random.randint(1, x)
-#     randY = random.randint(1, y)
-# #    print("generated pixel coordinates: ", randX, randY)
-#     r, g, b = pixels[randX, randY]
-#     maskR, maskB, maskG = sliceByte(ord(message[i]))
-#     newR = (r & 0b11111000) | maskR
-#     newG = (g & 0b11111000) | maskG
-#     newB = (b & 0b11111100) | maskB
-#
-#     pixels[randX, randY] = (newR, newG, newB)
-
     encrypt(x,y,message[i], pixels)
 
 img.save("encrypted picture.png")
